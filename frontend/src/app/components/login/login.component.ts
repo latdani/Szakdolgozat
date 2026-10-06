@@ -42,8 +42,9 @@ export class LoginComponent implements OnInit {
     if (this.loginForm.valid) {
       this.authService.login(this.loginForm.value).subscribe({
         next: (res: any) => {
-          // Elmentjük a kapott júzert a localStorage-ba
+          // Elmentjük a kapott júzert és a tokent a localStorage-ba
           this.authService.setUser(res.user);
+          this.authService.setToken(res.token);
 
           console.log('Sikeres belépés, adatok mentve!');
           this.router.navigate(['/']);
